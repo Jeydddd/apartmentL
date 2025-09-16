@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartment Management System - Brgy. 13 Ilawod West</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="landing-container">
+        <header class="landing-header">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-building"></i>
+                    <span>ApartmentMS</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+                </div>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </header>
+
+        <main class="landing-main">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Welcome to Apartment Management System
+                        <span class="hero-subtitle">Barangay 13 Ilawod West, Legazpi City, Albay</span>
+                    </h1>
+                    <p class="hero-description">
+                        Find your perfect home or manage your rental properties with ease. 
+                        Connect landlords and tenants in our vibrant community.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="showRegisterModal()">
+                            <i class="fas fa-user-plus"></i>
+                            Get Started
+                        </button>
+                        <button class="btn btn-outline btn-large" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-city hero-icon"></i>
+                </div>
+            </section>
+
+            <section id="features" class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose Our Platform?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3>Find Your Home</h3>
+                            <p>Browse available apartments with detailed information, photos, and contact details.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <h3>Easy Management</h3>
+                            <p>Property owners can easily add, edit, and manage their rental units.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>SMS Notifications</h3>
+                            <p>Stay updated with real-time SMS notifications for inquiries and payments.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3>Payment Proofs</h3>
+                            <p>Upload and manage payment proofs with image preview and approval system.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="about">
+                <div class="container">
+                    <div class="about-content">
+                        <h2>About Our Community</h2>
+                        <p>
+                            Barangay 13 Ilawod West is a thriving community in Legazpi City, Albay. 
+                            Our apartment management system helps connect residents and property owners, 
+                            making it easier to find quality housing and manage rental properties in our neighborhood.
+                        </p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-number" id="totalUnits">0</div>
+                                <div class="stat-label">Available Units</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number" id="totalOwners">0</div>
+                                <div class="stat-label">Property Owners</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number" id="totalTenants">0</div>
+                                <div class="stat-label">Registered Tenants</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="landing-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <i class="fas fa-building"></i>
+                        <span>ApartmentMS</span>
+                    </div>
+                    <p>&copy; 2025 Barangay 13 Ilawod West, Legazpi City, Albay. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign In</h2>
+                <button class="modal-close" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <button class="modal-close" onclick="closeModal('registerModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="role-selection">
+                    <p>I want to:</p>
+                    <div class="role-options">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="tenant" checked>
+                            <div class="role-card">
+                                <i class="fas fa-user"></i>
+                                <span>Find an Apartment</span>
+                                <small>As a Tenant</small>
+                            </div>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="owner">
+                            <div class="role-card">
+                                <i class="fas fa-building"></i>
+                                <span>List My Property</span>
+                                <small>As an Owner</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="09xxxxxxxxx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+            <div class="modal-footer">
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
